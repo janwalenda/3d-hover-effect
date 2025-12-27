@@ -1,0 +1,266 @@
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --radius {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0rem;
+}
+
+.container {
+  position: relative;
+  perspective: 75rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  border-radius: 1rem;
+  user-select: none;
+  background-image: linear-gradient(to bottom,
+      oklch(80.079% 0.12545 58.39),
+      oklch(90.434% 0.06843 82.678),
+      oklch(80.079% 0.12545 58.39));
+
+  h1 {
+    margin: 5rem;
+    font-size: 5rem;
+    letter-spacing: 2px;
+    font-weight: 900;
+    content: attr(data-title);
+    transition: transform 0.3s ease-in-out;
+    color: oklch(25.467% 0.09266 258.241);
+    position: relative;
+    z-index: -10;
+    left: 0;
+    top: 0;
+
+    &::before {
+      content: attr(data-title);
+      transition: transform 0.3s ease-in-out;
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: translate(0rem, 0rem);
+      z-index: -30;
+      color: oklch(55.808% 0.09559 208);
+    }
+
+    &::after {
+      content: attr(data-title);
+      transition: transform 0.3s ease-in-out;
+      left: 0;
+      top: 0;
+      position: absolute;
+      transform: translate(0rem, 0rem);
+      z-index: -20;
+      color: oklch(66.592% 0.20715 36.057);
+    }
+  }
+
+  &:has(:hover) h1,
+  &:has(:focus-visible) h1 {
+    scale: 1.05;
+    transform: translate(calc(cos(180deg + var(--angle)) * var(--radius)),
+        calc(sin(180deg + var(--angle)) * var(--radius) * -1));
+
+    &::before {
+      transform: translate(calc(cos(180deg + var(--angle)) * var(--radius)),
+          calc(sin(180deg + var(--angle)) * var(--radius) * -1));
+    }
+
+    &::after {
+      transform: translate(calc(cos(180deg + var(--angle)) * var(--radius)),
+          calc(sin(180deg + var(--angle)) * var(--radius) * -1));
+    }
+  }
+
+  /**
+  Grid area A1
+  **/
+  &:has(:nth-child(2):hover) h1,
+  &:has(:nth-child(2):focus-visible) h1 {
+    --angle: -45deg;
+    --radius: 1rem;
+
+    &::before {
+      --angle: -45deg;
+      --radius: -0.75rem;
+    }
+
+    &::after {
+      --angle: -45deg;
+      --radius: -0.5rem;
+    }
+  }
+
+  /**
+  Grid area A2  
+  **/
+  &:has(:nth-child(3):hover) h1,
+  &:has(:nth-child(3):focus-visible) h1 {
+    --angle: -90deg;
+    --radius: 1rem;
+
+    &::before {
+      --angle: -90deg;
+      --radius: -0.75rem;
+    }
+
+    &::after {
+      --angle: -90deg;
+      --radius: -0.5rem;
+    }
+  }
+
+  /**
+  Grid area A3
+  **/
+  &:has(:nth-child(4):hover) h1,
+  &:has(:nth-child(4):focus-visible) h1 {
+    --angle: -135deg;
+    --radius: 1rem;
+
+    &::before {
+      --angle: -135deg;
+      --radius: -0.75rem;
+    }
+
+    &::after {
+      --angle: -135deg;
+      --radius: -0.5rem;
+    }
+  }
+
+  /**
+  Grid area B1
+  **/
+  &:has(:nth-child(5):hover) h1,
+  &:has(:nth-child(5):focus-visible) h1 {
+    --angle: 0deg;
+    --radius: 1rem;
+
+    &::before {
+      --angle: 0deg;
+      --radius: -0.75rem;
+    }
+
+    &::after {
+      --angle: 0deg;
+      --radius: -0.5rem;
+    }
+  }
+
+  /**
+  Grid area B3
+  **/
+  &:has(:nth-child(6):hover) h1,
+  &:has(:nth-child(6):focus-visible) h1 {
+    --angle: 180deg;
+    --radius: 1rem;
+
+    &::before {
+      --angle: 180deg;
+      --radius: -0.75rem;
+    }
+
+    &::after {
+      --angle: 180deg;
+      --radius: -0.5rem;
+    }
+  }
+
+  /**
+  Grid area C1
+  **/
+  &:has(:nth-child(7):hover) h1,
+  &:has(:nth-child(7):focus-visible) h1 {
+    --angle: 45deg;
+    --radius: 1rem;
+
+    &::before {
+      --angle: 45deg;
+      --radius: -0.75rem;
+    }
+
+    &::after {
+      --angle: 45deg;
+      --radius: -0.5rem;
+    }
+  }
+
+  /**
+  Grid area C2
+  **/
+  &:has(:nth-child(8):hover) h1,
+  &:has(:nth-child(8):focus-visible) h1 {
+    --angle: 90deg;
+    --radius: 1rem;
+
+    &::before {
+      --angle: 90deg;
+      --radius: -0.75rem;
+    }
+
+    &::after {
+      --angle: 90deg;
+      --radius: -0.5rem;
+    }
+  }
+
+  /**
+  Grid area C3
+  **/
+  &:has(:nth-child(9):hover) h1,
+  &:has(:nth-child(9):focus-visible) h1 {
+    --angle: 135deg;
+    --radius: 1rem;
+
+    &::before {
+      --angle: 135deg;
+      --radius: -0.75rem;
+    }
+
+    &::after {
+      --angle: 135deg;
+      --radius: -0.5rem;
+    }
+  }
+
+  :first-child {
+    grid-area: 1/1/4/4;
+  }
+
+  :nth-child(2) {
+    grid-area: 1/1/2/2;
+  }
+
+  :nth-child(3) {
+    grid-area: 1/2/2/3;
+  }
+
+  :nth-child(4) {
+    grid-area: 1/3/2/4;
+  }
+
+  :nth-child(5) {
+    grid-area: 2/1/3/2;
+  }
+
+  :nth-child(6) {
+    grid-area: 2/3/3/4;
+  }
+
+  :nth-child(7) {
+    grid-area: 3/1/4/2;
+  }
+
+  :nth-child(8) {
+    grid-area: 3/2/4/3;
+  }
+
+  :nth-child(9) {
+    grid-area: 3/3/4/4;
+  }
+}
